@@ -136,6 +136,7 @@ dim::MovingPlatform* ConsoleUIFactory::create_moving_platform(
     game->add_map_movable(platform);
     game->add_static_obj(platform);
     game_map->add_obj(platform);
+	game->add_collisionable(platform); 
 	game->add_movable(platform);
     return platform;
 }
