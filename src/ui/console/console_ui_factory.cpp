@@ -17,8 +17,13 @@ void ConsoleUIFactory::clear_data() {
 	flying_enemies_.clear();
 	jumping_enemies_.clear();
 	moving_platforms_.clear();
+	
+	grades5_.clear();
+	grades2_.clear();
+	grade_boxes5_.clear();
+	grade_boxes2_.clear();
+	
 }
-
 
 void ConsoleUIFactory::create_box(
 	const Coord& top_left, const int width, const int height
@@ -101,7 +106,6 @@ dim::Mario* ConsoleUIFactory::get_mario() {
 	return mario;
 }
 
-
 dim::FlyingEnemy* ConsoleUIFactory::create_flying_enemy(
     const Coord& top_left, const int width, const int height, float hspeed) {
     
@@ -139,4 +143,43 @@ dim::MovingPlatform* ConsoleUIFactory::create_moving_platform(
 	game->add_collisionable(platform); 
 	game->add_movable(platform);
     return platform;
+}
+
+dim::Grade5* ConsoleUIFactory::create_grade5(const Coord& top_left, int width, int height) {
+    ConsoleGrade5* grade = new ConsoleGrade5(top_left, width, height);
+    grades5_.push_back(grade);
+	game->add_map_movable(grade);
+    game->add_movable(grade);
+    game->add_collisionable(grade);
+    game_map->add_obj(grade);
+    return grade;
+}
+
+dim::Grade2* ConsoleUIFactory::create_grade2(const Coord& top_left, int width, int height) {
+    ConsoleGrade2* grade = new ConsoleGrade2(top_left, width, height, on_grade2_collect_);
+    grades2_.push_back(grade);
+	game->add_map_movable(grade);
+    game->add_movable(grade);
+    game->add_collisionable(grade);
+    game_map->add_obj(grade);
+    return grade;
+
+}
+
+void ConsoleUIFactory::create_grade_box5(const Coord& top_left, int width, int height) {
+    ConsoleGradeBox5* box = new ConsoleGradeBox5(top_left, width, height, this);
+    grade_boxes5_.push_back(box);
+	game->add_map_movable(box);
+    game->add_collisionable(box);
+    game->add_static_obj(box);
+    game_map->add_obj(box);
+}
+
+void ConsoleUIFactory::create_grade_box2(const Coord& top_left, int width, int height) {
+    ConsoleGradeBox2* box = new ConsoleGradeBox2(top_left, width, height, this);
+    grade_boxes2_.push_back(box);
+	game->add_map_movable(box);
+    game->add_collisionable(box);
+    game->add_static_obj(box);
+    game_map->add_obj(box);
 }

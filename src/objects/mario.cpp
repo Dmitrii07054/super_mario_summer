@@ -39,3 +39,10 @@ void Mario::process_vertical_static_collision(Rect* obj) noexcept {
 	vspeed = 0;
 }
 
+int Mario::get_lives() const noexcept {
+    return lives_;
+}
+
+void Mario::decrease_lives() noexcept {
+    lives_--;
+}
