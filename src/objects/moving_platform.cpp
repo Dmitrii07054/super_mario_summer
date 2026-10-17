@@ -8,7 +8,6 @@ using dim::MovingPlatform;
 
 MovingPlatform::MovingPlatform(const Coord& top_left, int width, int height,
                                float hspeed, float left_bound, float right_bound)
-
     : RectMapMovableAdapter(top_left, width, height)
     , left_bound_(left_bound)
     , right_bound_(right_bound)
@@ -35,9 +34,11 @@ void MovingPlatform::process_horizontal_static_collision(Rect* obj) noexcept {
     }
 }
 
-void MovingPlatform::process_vertical_static_collision(Rect*) noexcept {}
+void MovingPlatform::process_vertical_static_collision(Rect*) noexcept {
+}
 
-void MovingPlatform::process_mario_collision(Collisionable* mario) noexcept {}
+void MovingPlatform::process_mario_collision(Collisionable* mario) noexcept {
+}
 
 void MovingPlatform::move_horizontally() noexcept {
     if (moving_right_) {
@@ -53,7 +54,8 @@ void MovingPlatform::move_horizontally() noexcept {
     }
 }
 
-void MovingPlatform::move_vertically() noexcept {}
+void MovingPlatform::move_vertically() noexcept {
+}
 
 void MovingPlatform::move_map_left() noexcept {
     top_left.x -= 1.0f;
@@ -62,8 +64,8 @@ void MovingPlatform::move_map_left() noexcept {
 }
 
 void MovingPlatform::move_map_right() noexcept {
-    top_left.x += 1.0f;  
-    left_bound_ += 1.0f; 
+    top_left.x += 1.0f;
+    left_bound_ += 1.0f;
     right_bound_ += 1.0f;
 }
 
@@ -92,20 +94,3 @@ bool MovingPlatform::is_on_platform(Collisionable* obj) const noexcept {
            obj_rect.get_left() < my_rect.get_right() &&
            obj_rect.get_right() > my_rect.get_left();
 }
-
-Rect MovingPlatform::get_rect() const noexcept {
-	return {top_left, width, height};
-}
-char MovingPlatform::get_brush() const noexcept {
-	return 'ok';
-}
-
-Speed MovingPlatform::get_speed() const noexcept {
-	return {vspeed, hspeed};
-}
-	
-void MovingPlatform::process_vertical_static_collision(Rect*) noexcept {}
-
-void MovingPlatform::process_horizontal_static_collision(Rect*) noexcept {}
-
-void MovingPlatform::process_mario_collision(Collisionable* mario) noexcept {}

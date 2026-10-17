@@ -16,18 +16,11 @@ namespace dim {
         float left_bound_;
         float right_bound_;
         bool moving_right_;
-
         float last_x;
 
     public:
         MovingPlatform(const Coord& top_left, int width, int height,
                        float hspeed, float left_bound, float right_bound);
-		
-		
-		Rect get_rect() const noexcept override;
-        Speed get_speed() const noexcept override;
-
-
 
         Rect get_rect() const noexcept override;
         Speed get_speed() const noexcept override;
@@ -46,8 +39,6 @@ namespace dim {
         float get_hspeed() const noexcept;
         float get_delta_x() const noexcept;
         void update_prev_x() noexcept;
-		
-
-		bool is_on_platform(Collisionable* obj) const noexcept;
+        bool is_on_platform(Collisionable* obj) const noexcept;
     };
 }
