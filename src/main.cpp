@@ -18,6 +18,7 @@
 	- Какими элементами языка С++ реализуется этот принцип?
 	- Приведите примеры кода, отображающие этот прицип.
 */
+#include <iostream>
 #include <thread>
 
 #include "console_ui_factory.hpp"
@@ -64,9 +65,24 @@ int main() {
 	
 	dim::Game game;
 	dim::UIFactory* ui_factory = new dim::ConsoleUIFactory(&game);
+	
+	dim::Mario* mario = nullptr;
+
+auto* console_factory = dynamic_cast<dim::ConsoleUIFactory*>(ui_factory);
+if (console_factory) {
+    console_factory->set_grade2_callback([&mario]() {
+        if (mario) {
+            mario->decrease_lives();
+            if (mario->get_lives() <= 0) {
+                mario->kill();
+            }
+        }
+    });
+}
+	
 	dim::GameMap* game_map = ui_factory->get_game_map(map_height, map_weight);
 	dim::GameLevel* game_level = new dim::FirstLevel(ui_factory);
-	dim::Mario* mario = ui_factory->get_mario();
+	mario = ui_factory->get_mario();
 	
 	dim::UserInput user_input;
 	do {
@@ -101,6 +117,7 @@ int main() {
 		
 		game.move_objs_vertically();
 		game.check_mario_collision();
+		game.check_platform_collisions();
 		game.check_vertically_static_collisions();
 		
 		if (
@@ -131,6 +148,8 @@ int main() {
 		game_map->refresh();
 		control_settings->set_cursor_start_position();
 		game_map->show();
+		// Отображаем жизни
+		std::cout << "Lives: " << mario->get_lives() << std::endl;
 		std::this_thread::sleep_for(frame_delay);
 	} while (
 		/* 5. Проверка того, не окончена ли игра */ 

@@ -3,7 +3,7 @@
 namespace dim {
 	class MapMovable {
 		public: 
-			static const int MAP_STEP = 1;
+			static constexpr float MAP_STEP = 0.8f;
 
 		public:
 			virtual void move_map_left() noexcept = 0;

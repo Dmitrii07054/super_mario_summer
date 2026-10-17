@@ -22,5 +22,7 @@ namespace dim {
 			void remove_obj(ConsoleUIObject*);
 			void remove_objs() override;
 			void show() const noexcept override;
+			
+			void show_lives(int lives) const noexcept;
 	};
 }

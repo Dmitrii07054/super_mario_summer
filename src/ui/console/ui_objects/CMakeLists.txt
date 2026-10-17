@@ -6,6 +6,11 @@ target_sources(${PROJECT_NAME}
 		console_mario.cpp
 		console_money.cpp
 		console_ship.cpp
+		
+		console_grade5.cpp
+		console_grade2.cpp
+		console_grade_box5.cpp
+		console_grade_box2.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE

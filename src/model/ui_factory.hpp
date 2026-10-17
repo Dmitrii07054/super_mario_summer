@@ -11,6 +11,8 @@
 #include "game.hpp"
 #include "game_map.hpp"
 #include "mario.hpp"
+#include "grade5.hpp"
+#include "grade2.hpp"
 
 namespace dim {
 	class UIFactory {
@@ -43,5 +45,14 @@ namespace dim {
 			virtual JumpingEnemy* create_jumping_enemy(const Coord& top_left, const int width, const int height, int jump_interval) = 0;
 			
 			virtual MovingPlatform* create_moving_platform(const Coord& top_left, const int width, const int height, float hspeed, float left_bound, float right_bound) = 0;
+			
+			virtual Grade5* create_grade5(const Coord& pos, int w, int h) = 0;
+			
+			virtual Grade2* create_grade2(const Coord& pos, int w, int h) = 0;
+			
+			virtual void create_grade_box5(const Coord& pos, int w, int h) = 0;
+			
+			virtual void create_grade_box2(const Coord& pos, int w, int h) = 0;
+		
 	};
 }
