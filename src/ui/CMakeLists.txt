@@ -1,1 +1,5 @@
-add_subdirectory(console)
+if(GAME_TYPE STREQUAL "QtGame")
+    add_subdirectory(qt)
+else()
+    add_subdirectory(console)
+endif()

@@ -6,7 +6,8 @@ namespace dim {
 		MAP_LEFT,
 		MAP_RIGHT,
 		MARIO_JUMP,
-		NO_INPUT
+		NO_INPUT,
+		NONE
 	};
 
 	class KeyBoard {
